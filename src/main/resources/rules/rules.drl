@@ -1,0 +1,28 @@
+package com.example.droolsapp;
+
+import com.example.droolsapp.model.ValidationRequest;
+
+rule "Aplicar Desconto - Qtd > 5 e Valor > 100"
+when
+    $request : ValidationRequest(qtd > 5, valor > 100)
+then
+    System.out.println("Aplicando desconto de 10% - Qtd: " + $request.getQtd() + ", Valor: " + $request.getValor());
+    $request.setValorComDesconto($request.getValor() * 0.9);
+    $request.setStatus("Aprovado com Desconto");
+end
+
+rule "Alto Risco - Valor > 500"
+when
+    $request : ValidationRequest(valor > 500)
+then
+    System.out.println("Alto risco detectado - Valor: " + $request.getValor());
+    $request.setStatus("Pendente - Alto Risco");
+end
+
+rule "Validação Padrão"
+when
+    $request : ValidationRequest(status == "Pendente")
+then
+    System.out.println("Validação padrão aplicada");
+    $request.setStatus("Aprovado");
+end
